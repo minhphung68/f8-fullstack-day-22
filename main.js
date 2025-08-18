@@ -55,7 +55,7 @@ function renderTasks() {
     const html = tasks
         .map((task) => {
             return `<li class="task-item">
-                    <span class="task-title">${task.name}</span>
+                    <span class="task-title">${escapeHTML(task.name)}</span>
                     <div class="task-action">
                         <button class="task-btn edit">Edit</button>
                         <button class="task-btn done">Mark as done</button>
@@ -71,3 +71,21 @@ function renderTasks() {
 //Render lần đầu khi mới tải trang Step 5
 renderTasks();
 
+// XSS
+//Cách 1:
+// function escapeHTML(str) {
+//     const escape = document.querySelector("#escape");
+//     escape.innerText = str; // Tự động escape HTML
+//     const result = escape.innerHTML; // Lấy ra HTML
+//     escape.innerHTML = ""; // Xóa bỏ nội dung thẻ
+//     return result;
+// }
+
+//Cách 2:
+function escapeHTML(str) {
+    const div = document.createElement("div"); // tạo thẻ tạm
+    div.textContent = str;                     // gán chuỗi vào
+    return div.innerHTML;                      // lấy ra chuỗi đã escape
+};
+
+console.log(escapeHTML("<h1>Hello</h1>"));
