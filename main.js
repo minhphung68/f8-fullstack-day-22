@@ -52,6 +52,14 @@ function renderTasks() {
     }
 
     // Có dữ liệu "task" thì render
+    // Cách 3: Nhưng phải ẩn dòng "Có dữ liệu "task" thì render"
+    // tasksList.innerHTML = "";
+
+    // tasks.forEach((task) => {
+    //     const item = document.createElement("li");
+    //     item.textContent = task.name;
+    //     tasksList.appendChild(item);
+    // });
     const html = tasks
         .map((task) => {
             return `<li class="task-item">
@@ -89,3 +97,4 @@ function escapeHTML(str) {
 };
 
 console.log(escapeHTML("<h1>Hello</h1>"));
+
